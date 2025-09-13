@@ -1,0 +1,70 @@
+.news-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7); /* nền tối che toàn trang */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.news-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.news-inner {
+  position: relative;
+  background: rgba(255,255,255,0.95); /* nền trắng hơi mờ */
+  color: #222;                        /* chữ đen đậm */
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.4s ease;
+}
+
+.close-btn {
+  position: sticky;   /* giữ nguyên trong khung khi cuộn */
+  top: 10px;          /* dính lên trên trong khung */
+  float: right;       /* đẩy sang bên phải */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  background: #f2f2f2;
+  border-color: #999;
+  color: #000;
+}
+
+
+
+@keyframes fadeInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}

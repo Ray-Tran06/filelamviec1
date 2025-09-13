@@ -1,0 +1,159 @@
+/* Overlay nền mờ khi mở Liên hệ */
+.contact {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease-in-out;
+  z-index: 1000;
+}
+
+/* Khi mở */
+.contact.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Hộp popup */
+.contact .panel-inner {
+  position: relative;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #111;
+  color: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+  transform: scale(0.85);
+  transition: transform 0.3s ease;
+}
+.contact.show .panel-inner {
+  transform: scale(1);
+}
+
+/* Scrollbar gọn */
+.contact .panel-inner::-webkit-scrollbar {
+  width: 6px;
+}
+.contact .panel-inner::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+.contact .panel-inner::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+.contact .panel-inner {
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+  color: #00aaff;
+  letter-spacing: 1px;
+}
+
+/* Thông tin liên hệ */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  background: #1a1a1a;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.contact-item:hover {
+  background: #222;
+}
+.contact-item i {
+  font-size: 22px;
+  margin-right: 12px;
+  color: #00aaff;
+  margin-top: 3px;
+}
+
+/* Form liên hệ */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00aaff;
+  outline: none;
+  background: #222;
+}
+.contact-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Hàng nút */
+.row-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+/* Base style chung cho nút */
+.row-buttons button {
+  min-width: 100px;
+  padding: 7px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Nút Gửi */
+.send-btn {
+  background: #00aaff;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 170, 255, 0.3);
+}
+.send-btn:hover {
+  background: #0088cc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 136, 204, 0.4);
+}
+
+/* Nút Đóng */
+.close-btn {
+  background: #ff4444;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(255, 68, 68, 0.3);
+}
+.close-btn:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(204, 0, 0, 0.4);
+}
+
+/* Thông báo sau khi gửi */
+.form-msg {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: lightgreen;
+}

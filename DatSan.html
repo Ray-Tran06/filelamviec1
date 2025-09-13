@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Totti Stadium - Đặt sân</title>
+  <link rel="stylesheet" href="Body.css" />
+  <link rel="stylesheet" href="contact.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tintuc.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="logo">⚽ SPORT SHOP</div>
+    <nav class="main-nav">
+      <a href="#">Trang chủ</a>
+      <a href="javascript:void(0)" onclick="openNews()">Tin tức</a>
+      <a href="#">Videos</a>
+      <a href="#">Hình ảnh</a>
+      <a href="javascript:void(0)" onclick="openLienHe()">Liên hệ</a>
+    </nav>
+  </header>
+
+<!-- Thanh dịch vụ -->
+<div id="topServices" class="top-services">
+  <button class="svc-btn" onclick="openService('booking')">Đặt sân</button>
+  <button class="svc-btn" onclick="openService('tao-giai')">Tạo giải</button>
+  <button class="svc-btn" onclick="openService('ghep-doi')">Ghép đội</button>
+  <button class="svc-btn" onclick="openService('hai-lai')">Hai lai</button>
+</div>
+
+
+  <!-- Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>SPORT </h1>
+      <p>Phần giới thiệu ghi chú.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Đặt sân -->
+    <section id="booking" class="panel hidden">
+      <div class="panel-inner">
+        <h2>Đặt sân</h2>
+        <input id="inputName" type="text" placeholder="Tên người đặt" />
+        <input id="inputDate" type="date" />
+        <input id="inputTime" type="time" />
+        <div class="row">
+          <button class="primary" onclick="submitBooking()">Xác nhận</button>
+          <button class="secondary" onclick="closeService('booking')">Đóng</button>
+        </div>
+        <p id="bookingMessage" class="message"></p>
+      </div>
+    </section>
+
+    <!-- Tạo giải -->
+    <section id="tao-giai" class="panel hidden">
+      <div class="panel-inner">
+        <h2>Tạo giải</h2>
+        <input id="cupName" type="text" placeholder="Tên giải" />
+        <input id="cupTeams" type="number" placeholder="Số đội" min="2" />
+        <div class="row">
+          <button class="primary" onclick="createCup()">Tạo</button>
+          <button class="secondary" onclick="closeService('tao-giai')">Đóng</button>
+        </div>
+        <p id="cupMsg" class="message"></p>
+      </div>
+    </section>
+
+    <!-- Ghép đội -->
+    <section id="ghep-doi" class="panel hidden">
+      <div class="panel-inner">
+        <h2>Ghép ngẫu nhiên đội</h2>
+        <textarea id="teamsList" placeholder="Nhập tên đội, mỗi dòng 1 đội"></textarea>
+        <div class="row">
+          <button class="primary" onclick="pairTeams()">Ghép</button>
+          <button class="secondary" onclick="closeService('ghep-doi')">Đóng</button>
+        </div>
+        <div id="pairResult" class="message"></div>
+      </div>
+    </section>
+
+    <!-- Hai lai -->
+    <section id="hai-lai" class="panel hidden">
+      <div class="panel-inner">
+        <h2>Hai lai</h2>
+        <div class="row">
+          <button class="primary" onclick="doHaiLai()">Random</button>
+          <button class="secondary" onclick="closeService('hai-lai')">Đóng</button>
+        </div>
+        <p id="haiResult" class="message"></p>
+      </div>
+    </section>
+    <!-- Panel Tin tức -->
+<section id="news" class="news-overlay hidden">
+  <div class="news-inner">
+    <button class="close-btn" onclick="closeNews()">✖</button>
+    <h2>Tin tức thể thao</h2>
+    <div class="news-list">
+      <div class="news-item">
+        <img src="https://picsum.photos/400/200" alt="Tin 1">
+        <h3>Đội tuyển Việt Nam thắng đậm</h3>
+        <p>Chiến thắng ấn tượng trước đối thủ giúp Việt Nam tiến gần hơn tới vòng loại...</p>
+      </div>
+      <div class="news-item">
+        <img src="https://picsum.photos/401/200" alt="Tin 2">
+        <h3>Champions League khởi tranh</h3>
+        <p>Các CLB hàng đầu châu Âu bước vào vòng bảng với nhiều kịch tính...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Tài khoản -->
+    <aside class="account">
+      <h3>Tài khoản</h3>
+      <div class="account-row">
+        <div>Uy tín: <strong id="uyTin">100%</strong></div>
+        <div>Lịch sử</div>
+      </div>
+      <ul id="historyList" class="history"></ul>
+    </aside>
+  </main>
+
+ <!-- LIÊN HỆ -->
+<section id="lienhe" class="contact">
+  <div class="panel-inner" style="position: relative;">
+    <h2>Liên hệ</h2>
+
+    <!-- Thông tin -->
+    <div class="contact-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <div>
+        <h4>Địa chỉ</h4>
+        <p>Tầng 2 Tòa nhà Trần Hân, 96 đường số 85, P. Tân Quy, Quận 7, Tp. HCM</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <h4>Email</h4>
+        <p>huyt50417@gmail.com</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-phone"></i>
+      <div>
+        <h4>Điện thoại</h4>
+        <p>028 6288 5088</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-mobile-alt"></i>
+      <div>
+        <h4>Hotline</h4>
+        <p>0766 860 068</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="name" placeholder="Họ và tên" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <textarea id="message" placeholder="Nội dung liên hệ..." required></textarea>
+
+      <div class="row-buttons">
+        <button type="submit" class="send-btn">Gửi</button>
+        <button type="button" class="close-btn" onclick="closeLienHe()">Đóng</button>
+      </div>
+
+      <p id="formMsg" class="form-msg"></p>
+    </form>
+  </div>
+</section>
+
+
+  <!-- JS -->
+  <script src="Run.js"></script>
+  <script src="lienhe.js"></script>
+  <script src="tintuc.js"></script>
+</body>
+
+</html>
